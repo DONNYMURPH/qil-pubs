@@ -117,11 +117,11 @@ def _sheet(tmp_path: Path, rows: list[list[str]]) -> Path:
 
 def test_trial_loading_flags_unsearchable_rows(tmp_path):
     path = _sheet(tmp_path, [
-        ["mcwqil: A-1", "NCT02432235", "II", "Study A", "Active"],
-        ["mcwqil: A-2", "", "III", "Study B", "Active"],
-        ["mcwqil: A-3", " nct03589469 ", "I", "Study C", "Closed"],
-        ["mcwqil: A-4", "pending", "I", "Study D", "Draft"],
-        ["mcwqil: A-5", "NCT02432235", "II", "Study A duplicate", "Active"],
+        ["sitegroup: A-1", "NCT02432235", "II", "Study A", "Active"],
+        ["sitegroup: A-2", "", "III", "Study B", "Active"],
+        ["sitegroup: A-3", " nct03589469 ", "I", "Study C", "Closed"],
+        ["sitegroup: A-4", "pending", "I", "Study D", "Draft"],
+        ["sitegroup: A-5", "NCT02432235", "II", "Study A duplicate", "Active"],
         [None, None, None, None, None],
     ])
     trials = load_trials(path)
@@ -164,10 +164,10 @@ def test_corrupt_state_does_not_crash_the_run(tmp_path):
 
 
 @pytest.mark.parametrize("protocol,expected", [
-    ("mcwqil: ALLIANCE-A071102", "ALLIANCE-A071102"),
-    ("mcwqil: Alliance A071801 PRO#036673  OCRICC20-0116", "A071801"),
-    ("mcwqil: ALCHEMIST-E4512 IRB24887", "ALCHEMIST-E4512"),
-    ("mcwqil: ADCT-301-001 IRB# 24871 OCRICC#15-0268", "ADCT-301-001"),
+    ("sitegroup: ALLIANCE-A000111", "ALLIANCE-A000111"),
+    ("sitegroup: Alliance A000222 PRO#000000  OCRICC00-0000", "A000222"),
+    ("sitegroup: ALCHEMIST-E0333 IRB00000", "ALCHEMIST-E0333"),
+    ("sitegroup: DRUG-444-001 IRB# 00000 OCRICC#00-0000", "DRUG-444-001"),
 ])
 def test_protocol_token_strips_local_tracking_numbers(protocol, expected):
     assert _protocol_token(protocol) == expected

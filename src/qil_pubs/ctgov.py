@@ -115,10 +115,10 @@ class CtGovClient:
 def _protocol_token(protocol: str) -> str:
     """Pull the likely study identifier out of a protocol string.
 
-    'mcwqil: ALLIANCE-A071102' -> 'A071102'
-    'mcwqil: Alliance A071801 PRO#036673  OCRICC20-0116' -> 'A071801'
+    'sitegroup: ALLIANCE-A000111' -> 'ALLIANCE-A000111'
+    'sitegroup: Alliance A000222 PRO#000000  OCRICC00-0000' -> 'A000222'
     """
-    text = re.sub(r"^\s*mcwqil\s*:\s*", "", protocol, flags=re.I)
+    text = re.sub(r"^\s*\w+\s*:\s*", "", protocol, flags=re.I)
     # Drop local tracking numbers, which are noise to ClinicalTrials.gov.
     text = re.sub(r"\b(PRO|IRB|OCRICC|CIRB|RR)\s*#?\s*[\w-]+", " ", text, flags=re.I)
     text = re.sub(r"#\s*[\w-]+", " ", text)

@@ -26,26 +26,16 @@ policy folds QIL into TraMSR without giving it a distinct string, so a fully
 compliant acknowledgment may never say "Quantitative Imaging". Treat these as
 positive evidence only; the absence means "unknown", not "no".
 
-Measured on the October 2026 baseline (340 publications, 222 with PMCIDs):
+How well these work is a property of the corpus, not of the code: on a set of
+industry-sponsored registration trials, authorship and acknowledgment practice
+may mean that few or no papers carry any signal at all. Measure it on your own
+data before relying on the column, and record the result somewhere internal
+rather than assuming the defaults suit your institution.
 
-===================  =====  ====================================================
-signal               count  finding
-===================  =====  ====================================================
-``acknowledged``         0  Full text fetched fine — 15/15 bodies, 13/15 with an
-                            ``<ack>`` section. Of 40 papers sampled, 8 mentioned
-                            Wisconsin and every one was an author affiliation or
-                            a cooperative-group site roster ("Froedtert and the
-                            Medical College of Wisconsin LAPS"). No paper credits
-                            an MCW shared resource.
-``qil-author``           0  Expected: these are pharma registration trials, where
-                            authorship goes to investigators and sponsor staff,
-                            not to the imaging core doing central reads.
-``mcw-author``          66  MCW was a participating site.
-===================  =====  ====================================================
-
-Because of that, full-text fetching is **off by default** — it was 222 requests
-a run for zero signal. ``fetch_full_text=True`` re-enables it, worth rerunning
-once a year in case acknowledgment practice changes.
+Full-text fetching is **off by default**, because it costs one request per paper
+with a PMCID and yields nothing when acknowledgment practice does not record the
+core. ``fetch_full_text=True`` re-enables it; worth rerunning periodically in
+case practice changes.
 """
 from __future__ import annotations
 
